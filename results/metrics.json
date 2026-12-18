@@ -1,0 +1,9 @@
+{
+  "step_error_deg": 5,
+  "truth_nm": 80.0,
+  "recovered_min_nm": 75.6028312120453,
+  "recovered_max_nm": 84.39029464970436,
+  "worst_error_nm": 4.397168787954698,
+  "tolerance_nm": 2.0,
+  "passes": false
+}
