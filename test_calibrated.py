@@ -17,3 +17,7 @@ class CalibrationTests(unittest.TestCase):
             worst = np.max(np.abs(calibrated(error)[1]-80))
             self.assertGreater(worst, .1)
             self.assertLess(worst, 2)
+
+    def test_degenerate_steps_rejected(self):
+        with self.assertRaises(ValueError):
+            calibrated(0, actual_error_deg=-90)
