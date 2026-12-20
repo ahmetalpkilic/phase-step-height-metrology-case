@@ -1,4 +1,6 @@
 {
+  "selected_calibration_error_deg": 0.5,
+  "selected_max_error_nm": 0.38564549737536424,
   "truth_nm": 80.0,
   "actual_increment_deg": 95.0,
   "exact_calibration_max_error_nm": 8.526512829121202e-14,
