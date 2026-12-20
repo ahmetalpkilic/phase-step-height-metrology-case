@@ -1,3 +1,3 @@
-# Calibrated recovery
+# Lesson two: calibrated recovery
 
-See [the complete second lesson](CALIBRATION.md).
+See [the calibrated phase-step lesson](CALIBRATION.md) for the runnable experiment, derivation, figure and exercises.
