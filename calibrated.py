@@ -1,6 +1,5 @@
 """Known-step least squares; calibration error is estimated minus actual increment."""
 import argparse
-import argparse
 import json
 from pathlib import Path
 import numpy as np
@@ -17,8 +16,6 @@ def calibrated(calibration_error_deg=0., height=HEIGHT, actual_error_deg=5.):
     design = np.column_stack([np.ones(4), np.cos(estimated), np.sin(estimated)])
     if np.linalg.matrix_rank(design) < 3:
         raise ValueError('Phase steps cannot identify coefficients')
-    if np.linalg.matrix_rank(design) < 3:
-        raise ValueError("Phase-step design must have rank three")
     coefficients = np.linalg.lstsq(design, intensity.reshape(-1, 4).T, rcond=None)[0]
     fitted = np.arctan2(-coefficients[2], coefficients[1]).reshape(-1, 2)
     height_fit = np.angle(np.exp(1j*(fitted[:, 1]-fitted[:, 0])))*WAVELENGTH/(4*np.pi)
@@ -26,10 +23,6 @@ def calibrated(calibration_error_deg=0., height=HEIGHT, actual_error_deg=5.):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--calibration-error-deg", type=float, default=.5)
-    parser.add_argument("--out", default="results")
-    args = parser.parse_args()
     parser = argparse.ArgumentParser()
     parser.add_argument("--calibration-error-deg", type=float, default=0.5)
     parser.add_argument("--out", default="results")
