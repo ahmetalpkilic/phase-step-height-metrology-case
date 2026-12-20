@@ -18,7 +18,7 @@ Plausible failures: phase-actuator scale error, vibration between frames, camera
 
 Three bounded lessons in one repository:
 1. Dec 17: quantify phase-step miscalibration (complete).
-2. Next: calibrated phase-step least-squares recovery, including calibration error.
+2. [Calibrated phase-step least-squares recovery](CALIBRATION.md), including calibration error (complete).
 3. Then: held-out heights and detector noise; assess acceptance and limitations.
 
 Use remaining daily milestones for verification and uncertainty review. Release the figure-led weekly investigation Dec 23; then move to AR/VR eyebox, followed by optical classifier robustness. The weekly cadence supersedes older daily-project plans.

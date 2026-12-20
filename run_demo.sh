@@ -3,4 +3,5 @@ set -eu
 cd "$(dirname "$0")"
 export MPLCONFIGDIR="${TMPDIR:-/tmp}/phase-step-mpl"
 python3 lab.py
+python3 calibrated.py
 python3 -m unittest -v
