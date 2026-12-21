@@ -1,0 +1,74 @@
+[
+  {
+    "rho": 0.0,
+    "exposures_per_step": 1,
+    "sigma": 0.005,
+    "maximum_error_nm": 2.9563342453602743
+  },
+  {
+    "rho": 0.0,
+    "exposures_per_step": 4,
+    "sigma": 0.0025,
+    "maximum_error_nm": 1.616575724634444
+  },
+  {
+    "rho": 0.0,
+    "exposures_per_step": 16,
+    "sigma": 0.00125,
+    "maximum_error_nm": 0.9447759453417035
+  },
+  {
+    "rho": 0.25,
+    "exposures_per_step": 1,
+    "sigma": 0.005,
+    "maximum_error_nm": 2.9563342453602743
+  },
+  {
+    "rho": 0.25,
+    "exposures_per_step": 4,
+    "sigma": 0.0033071891388307384,
+    "maximum_error_nm": 2.049733663286162
+  },
+  {
+    "rho": 0.25,
+    "exposures_per_step": 16,
+    "sigma": 0.0027243118397129213,
+    "maximum_error_nm": 1.7370004280489795
+  },
+  {
+    "rho": 0.5,
+    "exposures_per_step": 1,
+    "sigma": 0.005,
+    "maximum_error_nm": 2.9563342453602743
+  },
+  {
+    "rho": 0.5,
+    "exposures_per_step": 4,
+    "sigma": 0.003952847075210475,
+    "maximum_error_nm": 2.395817893844054
+  },
+  {
+    "rho": 0.5,
+    "exposures_per_step": 16,
+    "sigma": 0.003644344934278313,
+    "maximum_error_nm": 2.2304996412069613
+  },
+  {
+    "rho": 1.0,
+    "exposures_per_step": 1,
+    "sigma": 0.005,
+    "maximum_error_nm": 2.9563342453602743
+  },
+  {
+    "rho": 1.0,
+    "exposures_per_step": 4,
+    "sigma": 0.005,
+    "maximum_error_nm": 2.9563342453602743
+  },
+  {
+    "rho": 1.0,
+    "exposures_per_step": 16,
+    "sigma": 0.005,
+    "maximum_error_nm": 2.9563342453602743
+  }
+]
