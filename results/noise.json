@@ -1,0 +1,42 @@
+{
+  "seed": 20261220,
+  "noise_sigma_normalized": 0.005,
+  "actual_increment_deg": 95,
+  "estimated_increment_deg": 95.5,
+  "repeats": 32,
+  "piston_samples": 721,
+  "results": [
+    {
+      "truth_nm": -120.0,
+      "bias_nm": 0.0026221524898936434,
+      "rmse_nm": 0.6561383084830616,
+      "p95_absolute_error_nm": 1.2773957700071539,
+      "max_absolute_error_nm": 2.609489270807586,
+      "fraction_within_2nm": 0.9976595006934813
+    },
+    {
+      "truth_nm": -40.0,
+      "bias_nm": 0.004957619784028586,
+      "rmse_nm": 0.6665365425841674,
+      "p95_absolute_error_nm": 1.317255289950737,
+      "max_absolute_error_nm": 2.9563342453602743,
+      "fraction_within_2nm": 0.9973561026352289
+    },
+    {
+      "truth_nm": 40.0,
+      "bias_nm": -0.0010158536438684338,
+      "rmse_nm": 0.6659242857801307,
+      "p95_absolute_error_nm": 1.2983334324062128,
+      "max_absolute_error_nm": 2.655114740721828,
+      "fraction_within_2nm": 0.9973127600554785
+    },
+    {
+      "truth_nm": 120.0,
+      "bias_nm": -0.0024815162069520905,
+      "rmse_nm": 0.6617770158773397,
+      "p95_absolute_error_nm": 1.2838330482881106,
+      "max_absolute_error_nm": 2.7785633658712783,
+      "fraction_within_2nm": 0.9974427877947295
+    }
+  ]
+}
