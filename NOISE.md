@@ -1,42 +1,41 @@
-# Does calibrated recovery survive camera noise?
+# Does calibrated recovery survive camera read noise?
 
-Predict: does reducing phase-step bias guarantee every recovered step lies within 2 nm? This 30–45 minute lesson tests four heights excluded from the 80 nm calibration lesson.
+Predict: with the calibration fixed, will doubling camera noise double the height error? This 30–45 minute final lesson tests unseen heights, not another fit to the original 80 nm sample.
 
-![Noise sensitivity with ground-truth heights](results/noise.png)
+![Read-noise sensitivity with labeled ground-truth heights](results/noise.png)
 
-**PhD student:** Why is the 95th percentile below 2 nm while some measurements fail?
+**PhD student:** Can we claim every measurement stays within 2 nm once the 95th percentile passes?
 
-**Professor:** A percentile describes most measurements, not all of them. Random noise sometimes produces larger errors. Calibration reduces systematic distortion but cannot remove independent camera fluctuations.
+**Professor:** No. A percentile describes most measurements, not all of them. Gaussian noise has unbounded tails. The original maximum-error criterion is retained in the JSON as a finite-sample check; the percentile is an additional diagnostic, not a replacement acceptance rule.
 
-Objectives: separate bias from spread; measure error in nm; decide whether the original maximum-error requirement is satisfied. Prerequisites: the README and CALIBRATION.md least-squares lesson.
+Prerequisites: [calibrated least squares](CALIBRATION.md). Objectives: distinguish bias from random error; validate signed held-out heights; choose a detector-noise budget in normalized intensity and nm.
 
 ```sh
 sh run_demo.sh
-# One design knob: normalized camera read-noise standard deviation
-python3 noise.py --sigma .01 --out results-more-noise
+# One design knob: normalized read-noise standard deviation
+python3 noise.py --noise-sigma 0.02 --out results-high-noise
 ```
 
 | Connection | Model |
 |---|---|
-| Optical design | Same-material reflective terraces, wavelength 632.8 nm |
-| Acquisition | Four frames, actual 95° increments, independent additive Gaussian noise |
-| Inference | Least-squares fit using 95.5° estimated increments |
-| Validation | Held-out signed heights −120, −40, 20, 120 nm and 18,100 trials each |
+| Optical design | 632.8 nm light, same-material reflecting terraces |
+| Acquisition | Four 95° steps; normalized DC 0.5, modulation 0.4 |
+| Inference | Least squares using fixed estimated 95.5° steps |
+| Validation | Ground truth −120, −40, 40, 120 nm; no refitting |
 
-Let I=a+b cos(phi+delta)+n, with a=0.5, b=0.4 and n of standard deviation sigma in normalized intensity units. Each height uses 181 uniformly spaced piston phases and 100 independent acquisitions per piston. No frame averaging is performed. The seed is 20261220. Heights use h=lambda*Delta(phi)/(4*pi); all truth values are inside the signed unambiguous interval ±158.2 nm.
+Each height uses 721 equally spaced piston phases and 32 independent repeats (23,072 measurements). Seed 20261220 makes the experiment reproducible. `noise.py` constructs noiseless intensity, adds independent Gaussian noise to each frame and terrace, fits cosine/sine coefficients, and converts the circular phase difference to height. Repeats are separate measurements, not averaged exposures.
 
-For ideal quadrature, linearizing atan2 gives single-terrace phase variance approximately sigma²/(2b²). Independent terrace subtraction doubles it, so height standard deviation is approximately lambda*sigma/(4*pi*b), or 0.629 nm at sigma=0.005. The actual nonquadrature fit and residual calibration bias explain deviations from this approximation.
+For coefficients c=b cos φ and s=−b sin φ, φ=atan2(−s,c). Linearization gives dφ=(s dc−c ds)/b². Thus phase noise grows roughly as intensity noise divided by modulation b; reflection gives dh=λ dφ/(4π). Two independent terrace phase errors contribute to the height difference. This predicts an approximately linear noise trend away from phase wrapping, while calibration bias remains at zero noise.
 
-In noise.py, `frames @ pinv(design).T` fits constant, cosine and sine coefficients. `atan2(-s,c)` recovers phase, and the complex exponential wraps the terrace difference. Error is computed against each known height before aggregation.
+Inspect `results/noise.json`: it records bias, RMSE, 95th-percentile absolute error, observed maximum and fraction within 2 nm. At SD 0.005 every held-out height has a 95th-percentile error below 2 nm; at 0.02 every height exceeds that percentile threshold. Tests enforce both observations and the noiseless maximum bound. Default RMSE is 0.656–0.667 nm, but observed maxima are 2.609–2.956 nm: all four heights fail the original 2 nm maximum-error requirement. Use the actual maxima to assess the original requirement; this sweep does not prove a continuous or probabilistic worst-case guarantee.
 
-At sigma=0.005: RMSE is 0.643–0.661 nm, 95th-percentile absolute error 1.253–1.288 nm, and 99.69–99.82% of samples lie within 2 nm. Observed maxima are 2.514–3.091 nm: **the original maximum-error criterion fails**. A percentile is a diagnostic, not a replacement acceptance rule. At sigma=0.02 the 95th percentile rises to about 4.9 nm. These are finite synthetic samples, not tail guarantees or instrument accuracy.
-
-The design implication is to budget detector noise alongside phase calibration; averaging is a candidate for subsequent verification. Gaussian noise is unbounded. No shot noise, clipping, quantization, electrons-per-count conversion, spatial averaging, edge diffraction, vibration, or material phase is modeled. Camera intensity is continuous and normalized; pixel pitch and exposure time are unspecified. This experiment cannot select a real camera or establish traceable uncertainty.
+Limitations: synthetic independent additive read noise only; no photon statistics, clipping, quantization, correlated drift, spatial averaging, edge PSF or material phase. Camera conversion gain and full-well capacity are unspecified, so normalized noise cannot be translated to electrons or a particular camera specification. Heights remain inside ±λ/4. These are simulated recovery results, not instrument accuracy.
 
 Exercises:
-1. Double sigma and compare RMSE with the linearized prediction.
-2. Explain why near-zero mean bias does not prove 2 nm accuracy.
-3. Change the seed and report the change in observed maximum.
-4. Predict how averaging four independent acquisitions changes random spread, then distinguish that from fixed calibration error.
+1. Change noise SD to 0.01 and record RMSE in nm for each height.
+2. Compare the observed maximum with the 95th percentile. Which satisfies the original requirement?
+3. Explain why residual error exists at zero detector noise.
+4. Predict the effect of halving fringe modulation; modify it and test the prediction.
+5. Repeat with another random seed and explain why a single maximum is unstable.
 
-Original code; no additional dependency or external data. Existing pinned NumPy license and application references are in README.md. Weekly synthesis remains scheduled for Dec 23.
+Original implementation, no new dependencies or copied upstream code. Dependency provenance remains in the README. The three-lesson sequence is complete; uncertainty review and the December 23 weekly synthesis remain pending.
