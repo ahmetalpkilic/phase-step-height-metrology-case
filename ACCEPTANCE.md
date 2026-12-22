@@ -36,7 +36,7 @@ For equal pairwise correlation ρ between repeated exposures, Var(mean)=σ²[ρ+
 
 Review exercises: (1) change N to 2 and report maximum error in nm; (2) calculate effective SD for N=4 and ρ=0.5; (3) explain why more trials weaken confidence in a maximum-based pass; (4) propose a measured stability check before increasing acquisition time.
 
-Validation: all 11 existing tests pass. This review adds no dependencies or copied implementation; upstream attribution in README remains applicable. Weekly figure-led synthesis is due December 23 and has not been released. Next verification should examine repeat correlation before making the final recommendation.
+Validation: all 11 existing tests pass. This review adds no dependencies or copied implementation; upstream attribution in README remains applicable. Weekly figure-led synthesis is due December 23 and has not been released. Repeat correlation is examined below before making the final recommendation.
 
 ## Repeat-correlation verification (Dec 21)
 
@@ -53,3 +53,26 @@ Run `python3 correlation.py`. Change the correlation ρ in the sweep while keepi
 The shared component is independent for each pixel, phase step, piston and trial; this is correlation between repeats only. Spatially common drift or correlation across the four phase steps can produce different cancellation and bias. Calibration remains fixed at +0.5°. Results use the same seed and finite held-out grid as above. Read noise is in normalized intensity units, not electrons; no camera gain, shot noise or clipping is modeled. This is an acceptance sensitivity check, not a fourth lesson or instrument certification.
 
 Exercise: compare the four-repeat maximum at ρ=0 and 0.5 in `results/correlation.json`; explain whether the acquisition-time cost is justified. Inspect ρ=1 as the no-benefit control. The weekly synthesis remains scheduled for December 23.
+
+
+## Fresh-seed verification (Dec 22)
+
+Predict: does the borderline correlation case always fail on a fresh noise batch?
+
+![Fresh-seed batch maxima with ground-truth error and acceptance labeled](results/seed_check.png)
+
+**PhD student:** Can changing the noise seed change the engineering decision?
+
+**Professor:** Yes, when the largest observed error is close to the limit. A seed chooses one finite set of random fluctuations. Check more sets without moving the limit, and report how often the entire set passes.
+
+Run `python3 seed_check.py` (also included in `sh run_demo.sh`). This verification retains N=4 exposures per phase step, normalized single-frame SD 0.005, +0.5° calibration error, and the four held-out heights. Each batch contains 4 × 721 × 32 = 92,288 recovered heights. Twenty fixed fresh seeds, 20261222–20261241, were chosen before evaluating results. The same seed is reused across correlation conditions for paired comparisons; conditions are not independent experiments. No parameters were fitted to these batches.
+
+| Repeat correlation ρ | Range of batch maxima (nm) | Entire batches passing ≤2 nm |
+|---|---:|---:|
+| 0 | 1.443690–1.895147 | 20/20 |
+| 0.25 | 1.835275–2.438371 | 8/20 |
+| 0.5 | 2.148663–2.873821 | 0/20 |
+
+The acquisition choice remains conditional: four independent exposures per step pass this expanded finite evaluation, while modest correlation makes acceptance seed-dependent. These are batch pass counts, not per-measurement success probabilities or instrument confidence bounds. There is no guarantee for unseen seeds, other heights or reference phases between samples. The existing Gaussian marginal model and correlation assumptions above still apply; calibration uncertainty is not resampled. The test budget stays fixed so larger maxima are not confused with changing acquisition conditions.
+
+Exercise: change only the seed range, retain 20 batches and the 2 nm criterion, and report the range of maxima in nm. Explain why a favorable replacement seed cannot justify deleting a failure. The original implementation adds no dependency or copied code; existing attribution remains applicable. Thirteen physics and recovery tests pass, and the new figure was inspected. Weekly synthesis remains due Dec 23; this is daily verification of lesson three.
