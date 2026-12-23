@@ -21,7 +21,7 @@ Three bounded lessons in one repository:
 2. [Calibrated phase-step least-squares recovery](CALIBRATION.md), including calibration error (complete).
 3. [Held-out heights and detector noise](NOISE.md) (complete Dec 20); [averaging and acceptance review](ACCEPTANCE.md) completed Dec 21, with fresh-seed verification Dec 22.
 
-Use remaining daily milestones for verification and uncertainty review. Release the figure-led weekly investigation Dec 23; then move to AR/VR eyebox, followed by optical classifier robustness. The weekly cadence supersedes older daily-project plans.
+**[Weekly investigation released December 23](WEEKLY_REPORT.md):** calibrated fitting plus four independent exposures per phase passes all 20 tested noise batches; repeat correlation removes that margin. The three-lesson case is complete. Next weekly case (December 24–30): AR/VR eyebox, followed by optical classifier robustness. The weekly cadence supersedes older daily-project plans.
 
 ## Run and learn
 
